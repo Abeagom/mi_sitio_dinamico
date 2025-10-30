@@ -28,12 +28,21 @@ ini_set('display_errors','1');
     <!-- Contenido principal -->
     <main class="mt-4">
       <?php
-        $cnt = __DIR__ . '/elementos/contenido.php';
+
+    //  echo $_GET['p'] ;
+
+      if($_GET['p'] === "login"){
+        $cnt = __DIR__ . '/elementos/login.php';
+         require_once $cnt;
+      }else{
+ $cnt = __DIR__ . '/elementos/contenido.php';
         if (is_file($cnt) && is_readable($cnt)) {
           require_once $cnt;
         } else {
           echo '<div class="alert alert-danger">No se encuentra/lee contenido: ' . htmlspecialchars($cnt) . '</div>';
         }
+      }
+     
       ?>
     </main>
 

@@ -1,33 +1,43 @@
 <?php
-// Estructura asociativa: producto => precio
-$productos = [
-  "Pan de Camas" => 1.20,
-  "Aceitunas aliñadas" => 2.50,
-  "Tortas de aceite" => 3.00,
-  "Chicharrones"=> 3.50
-];
-?>
+// Asegúrate de tener esta línea arriba en tu script principal:
+$p = $_GET['p'] ?? 'inicio';
 
-<h2 class="text-success text-center mt-4">Productos locales de Camas</h2>
+// Cuando la página es 'productos'
+if ($p === "productos") {
 
-<table class="table table-bordered table-striped w-75 mx-auto mt-4 text-center align-middle">
-  <thead class="table-primary">
-    <tr>
-      <th>Producto</th>
-      <th>Precio (€)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <?php
-    $keys = array_keys($productos);
-    for ($i = 0; $i < count($productos); $i++):
-      $nombre = $keys[$i];
-      $precio = $productos[$nombre];
-      ?>
+  // Estructura asociativa: producto => precio
+  $productos = [
+    "Pan de Camas" => 1.20,
+    "Aceitunas aliñadas" => 2.50,
+    "Tortas de aceite" => 3.00,
+    "Chicharrones" => 3.50
+  ];
+  ?>
+
+  <h2 class="text-success text-center mt-4">Productos locales de Camas</h2>
+
+  <table class="table table-bordered table-striped w-75 mx-auto mt-4 text-center align-middle">
+    <thead class="table-primary">
       <tr>
-        <td><?= htmlspecialchars($nombre) ?></td>
-        <td><?= number_format($precio, 2, ',', '.') ?></td>
+        <th>Producto</th>
+        <th>Precio (€)</th>
       </tr>
-    <?php endfor; ?>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <?php foreach ($productos as $nombre => $precio): ?>
+        <tr>
+          <td><?= htmlspecialchars($nombre) ?></td>
+          <td><?= number_format($precio, 2, ',', '.') ?></td>
+        </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+
+<?php
+}else if ($p === "inicio") {
+  ?>
+  <h2 class="text-success text-center mt-4">Bienvenid@ a mi página web</h2>
+  <?php
+
+}
+?>
