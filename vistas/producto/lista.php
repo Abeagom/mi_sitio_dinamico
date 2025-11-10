@@ -40,6 +40,7 @@ $esManager = ($rol === 'manager');
             <input type="hidden" name="id" value="<?= htmlspecialchars((string)$p->getId()) ?>">
             <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'] ?? '') ?>">
             <button class="btn btn-sm btn-danger" type="submit">🗑️ Eliminar</button>
+            <a href="index.php?p=productos&action=editar&id=<?= htmlspecialchars((string)$p->getId()) ?>" class="btn btn-sm btn-info">🔎 Ver detalle</a>
           </form>
         </td>
       <?php endif; ?>
